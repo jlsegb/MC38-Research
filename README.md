@@ -1,14 +1,30 @@
-# MC38 Research Record
+# MC38 Research Record · Testing Claude Conjecture #290
 
-**Do the mouse tumor cell stocks called MC38 share a common origin?** Several stocks share a DNA marker profile, including an archived sample from 2017. Two projects show a different pattern in tumor RNA. The number of founding tumors remains open.
+## Do public MC38 samples derive from at least four unrelated tumors?
 
-[Read the findings](FINDINGS.md) · [Explore the evidence](https://mc38.indioviejo.com/) · [Follow the research roadmap](https://mc38.indioviejo.com/activity) · [Cite this dataset](CITATION.cff)
+**Unresolved.** This independent review by **jlsegb** investigates [Anthropic’s Claude Conjecture #290](https://conjectures.claude.com/genome-gazing/290). Some stocks could share an ancestor while other stocks come from unrelated tumors. Four genetic groups alone would also leave the number of founding tumors open.
 
-This repository preserves an exploratory public-data analysis by **jlsegb** of MC38 mouse colon carcinoma stocks, including Kerafast, Leiden and Amsterdam (AMS). It examines the question raised by [Claude Conjecture 290](https://conjectures.claude.com/genome-gazing/290). It uses a different marker set and some of the same projects. The evidence does not establish a founder count or authenticate any vial.
+[Direct replication tracker](https://mc38.indioviejo.com/activity#conjecture) · [Findings and limitations](FINDINGS.md) · [Explore the evidence](https://mc38.indioviejo.com/) · [Cite this dataset](CITATION.cff)
+
+## Direct replication
+
+**0 of 3 comparisons reviewed** · December 21, 2026
+
+| Anthropic’s reported evidence | Our direct test | What is missing |
+|---|---|---|
+| 106 of 126 studies assigned to four groups | [Grouping (C04)](https://mc38.indioviejo.com/activity#C04) · Untested | Verified assignments and exclusions, including the 20 unassigned studies |
+| 1 of 666 markers shared outside Kras and Trp53 | [Ancestry (A02)](https://mc38.indioviejo.com/activity#A02) · Untested | Original marker panel and filtering rules |
+| 100 of 7,442 inherited sites differed across A and B, versus 0 of 12,221 within A | [Donors (A01)](https://mc38.indioviejo.com/activity#A01) · Untested | Original sites, confirmed group labels and comparable DNA |
+
+**Next scientific step** · [Check the original sources (C01)](https://mc38.indioviejo.com/activity#C01) and document which comparisons can be repeated exactly. The [research roadmap](https://mc38.indioviejo.com/activity#work) shows operational progress separately.
+
+## Exploratory evidence
+
+Several stocks share a DNA marker profile, including an archived sample from 2017. Two projects show a different pattern in tumor RNA. These comparisons use different markers and reuse some of the original projects. They cannot identify donors, count founders or authenticate vials.
 
 [Contribute a replication, correction or dataset](CONTRIBUTING.md) · [Browse open tasks](https://mc38.indioviejo.com/contribute)
 
-## Reproduce the results
+## Reproduce the exploratory results
 
 From the repository root with Python 3.11 or newer, run
 

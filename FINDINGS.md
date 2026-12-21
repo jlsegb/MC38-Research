@@ -1,10 +1,30 @@
-# MC38 cell line origins and DNA and RNA marker comparisons
+# Do public MC38 samples derive from at least four unrelated tumors?
 
 **jlsegb** · First published 2026-12-17 · [Research record](https://mc38.indioviejo.com/)
 
-## Do the mouse tumor cell stocks called MC38 share a common origin?
+**Unresolved.** The available evidence neither confirms nor rules out four unrelated tumors. Several stocks share a DNA marker profile, and RNA profiles differ across studies. These observations cannot establish the number of founding tumors or identify donors.
 
-**Unresolved.** Several stocks share a DNA marker profile. RNA profiles differ across some studies. The data do not establish a founder count, a shared donor or a transfer history.
+## Direct replication of [Claude Conjecture #290](https://conjectures.claude.com/genome-gazing/290)
+
+**0 of 3 comparisons reviewed** · 2026-12-21
+
+| Question | Anthropic reported | Our assessment |
+|---|---|---|
+| Do four groups recur? [C04](https://mc38.indioviejo.com/activity#C04) | **106 of 126 studies** fell into four groups of 54, 46, 4 and 2. The other 20 were unassigned. | **Untested** · We still need to verify the original study assignments and exclusions, then test other group counts. |
+| Are the tumors unrelated? [A02](https://mc38.indioviejo.com/activity#A02) | **1 of 666 markers** was shared across groups outside Kras and Trp53. | **Untested** · We tested a different marker list. We need the original panel and filters to check whether they removed shared mutations. |
+| Did A and B come from different mice? [A01](https://mc38.indioviejo.com/activity#A01) | **100 of 7,442 inherited sites** differed between A and B, versus 0 of 12,221 sites between two A stocks. | **Untested** · We need the exact sites, verified group labels and comparable DNA. Kerafast and Leiden cannot stand in for A and B. |
+
+**Next scientific step** · [Check original sources (C01)](https://mc38.indioviejo.com/activity#C01). Match each study, marker and control to the original analysis. Record any gaps before deciding which comparisons we can repeat exactly.
+
+A reviewed result may support, partially support or contradict a claim, or remain inconclusive. Missing original inputs leave the direct test untested. The [claim review](https://mc38.indioviejo.com/activity#A03) considers alternative explanations separately.
+
+## Related questions
+
+- **Is the fourth group the original Colon 38?** Open. We lack a documented link to the original tumor.
+- **Did different carcinogens cause the tumors?** Open. Mutation patterns alone cannot identify the exposure.
+- **Do immune responses generalize across groups?** Deferred pending reliable group assignments.
+
+## Exploratory evidence
 
 These exploratory comparisons use a different set of markers from Claude Conjecture 290. No raw-read alignment was performed. Marker overlap depends on the panel and which sites are observable.
 

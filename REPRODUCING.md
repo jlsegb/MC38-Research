@@ -1,6 +1,8 @@
 # Reproducing this snapshot
 
-## Offline check of the headline numbers
+This replay verifies the exploratory findings. The [three direct comparisons for Conjecture #290](FINDINGS.md) require separate inputs and review.
+
+## Offline check of the exploratory numbers
 
 Run `python3 scripts/verify.py` at the root with Python 3.11 or newer. The script checks SHA-256 digests and recounts the five ratios in [the report](FINDINGS.md), including the stricter RNA subset. It uses only the bundled tables and the standard library. A failure returns a nonzero exit code. Run `sha256sum -c SHA256SUMS` on Linux for a separate file check.
 

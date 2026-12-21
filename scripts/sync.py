@@ -51,9 +51,28 @@ def pair_table(kit):
             writer.writerow([i,hits[a][i]['alt'],hits[b][i]['alt']])
     return out.getvalue().encode()
 
+def comparison_table(doc):
+    plan = doc['replication']
+    checks = plan['checks']
+    reviewed = sum(bool(c['reviewed_result']) for c in checks)
+    rows = ['| Question | Anthropic reported | Our assessment |',
+            '|---|---|---|']
+    for c in checks:
+        link = f"[{c['task']}]({BASE}activity#{c['task']})"
+        evidence = f" [Result]({c['reviewed_result']})" if c['reviewed_result'] else ''
+        rows.append(f"| {c['name']} {link} | **{c['reported']}** {c['context']} | **{c['verdict']}** · {c['progress']}{evidence} |")
+    return [f"## Direct replication of [Claude Conjecture #290]({doc['conjecture']})",
+            f"**{reviewed} of {len(checks)} comparisons reviewed** · {plan['reviewed']}",
+            chr(10).join(rows),
+            f"**Next scientific step** · [Check original sources (C01)]({BASE}activity#C01). "+plan['priority'],
+            'A reviewed result may support, partially support or contradict a claim, or remain inconclusive. Missing original inputs leave the direct test untested. The [claim review]('+BASE+'activity#A03) considers alternative explanations separately.']
+
 def report(doc):
-    text = ['# '+doc['title'], f"**{doc['author']}** · First published {doc['published']} · [Research record]({BASE})",
-            '## '+doc['question'], '**'+doc['status']+'.** '+doc['interpretation'],doc['limits']]
+    text = ['# '+doc['question'], f"**{doc['author']}** · First published {doc['published']} · [Research record]({BASE})",
+            '**'+doc['status']+'.** '+doc['interpretation'], *comparison_table(doc),
+            '## Related questions',
+            chr(10).join('- **'+c['name']+'** '+c['progress'] for c in doc['replication']['related']),
+            '## Exploratory evidence',doc['limits']]
     text+=['## Methods',
            'We compared published protein-altering variant lists and examined archived DNA and RNA data from studies of MC38 stocks. The first comparison counts distinct variants present in both lists over those in either. The separate Kerafast and Amsterdam comparison uses the union of detected alternate markers at jointly measurable sites.',
            'For the archive check, we selected markers detected in six discovery runs across two studies. Some runs were repeats. We counted exact 31-base sequence matches in assembly data. A site was observable when either the reference or alternate sequence matched. A match to both counted as alternate evidence. We restricted the RNA contrast to sites observable in all twelve runs.',

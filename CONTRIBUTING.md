@@ -28,3 +28,7 @@ The [research site](https://mc38.indioviejo.com/) is the publication source. Use
 For a repository DOI, first connect GitHub in [Zenodo](https://zenodo.org/account/settings/github/), sync repositories and enable this repository. After checking metadata and third-party rights, publish a GitHub release for the reviewed commit. Verify the imported authors, license, resource type and version in Zenodo before citing it. Only add a DOI after confirming what it identifies.
 
 For a separate research report, review [FINDINGS.md](FINDINGS.md) from the chosen commit and prepare the final manuscript. Upload it as a publication using the appropriate subtype and link the dataset or archive as a related record. Do not use a dataset DOI as the article DOI. Do not imply peer review.
+
+## Direct replication of Conjecture #290
+
+Report each of the three comparisons separately. Use the dated assessment in data/research.json and regenerate FINDINGS.md through scripts/sync.py. Check the README count, missing inputs and links against the report. Count only reviewed direct results, including inconclusive ones. Keep AI benchmarks and operational status separate. A table replay, exploratory comparison or accepted task alone cannot change a scientific verdict.

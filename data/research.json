@@ -10,9 +10,9 @@
     "attribution": "When sharing under the license, credit jlsegb, link to the source and license, indicate changes and retain applicable credits.",
     "citation": "https://mc38.indioviejo.com/citation.txt"
   },
-  "question": "Do the mouse tumor cell stocks called MC38 share a common origin?",
+  "question": "Do public MC38 samples derive from at least four unrelated tumors?",
   "status": "Unresolved",
-  "interpretation": "Several stocks share a DNA marker profile. RNA profiles differ across some studies. The data do not establish a founder count, a shared donor or a transfer history.",
+  "interpretation": "The available evidence neither confirms nor rules out four unrelated tumors. Several stocks share a DNA marker profile, and RNA profiles differ across studies. These observations cannot establish the number of founding tumors or identify donors.",
   "limits": "These exploratory comparisons use a different set of markers from Claude Conjecture 290. No raw-read alignment was performed. Marker overlap depends on the panel and which sites are observable.",
   "conjecture": "https://conjectures.claude.com/genome-gazing/290",
   "findings": [
@@ -90,5 +90,59 @@
   "repository": "https://github.com/jlsegb/MC38-Research",
   "citation_file": "https://github.com/jlsegb/MC38-Research/blob/main/CITATION.cff",
   "manifest": "https://mc38.indioviejo.com/research-manifest.json",
-  "operational_status": "https://mc38.indioviejo.com/activity"
+  "operational_status": "https://mc38.indioviejo.com/activity",
+  "replication": {
+    "reviewed": "2026-12-21",
+    "summary": "Some MC38 stocks share DNA markers. That leaves room for other stocks to have different origins. To test the conjecture, we need to establish whether four genetic groups recur and whether each came from a separate tumor.",
+    "priority": "Match each study, marker and control to the original analysis. Record any gaps before deciding which comparisons we can repeat exactly.",
+    "checks": [
+      {
+        "id": "HYP-001",
+        "name": "Do four groups recur?",
+        "task": "C04",
+        "reported": "106 of 126 studies",
+        "context": "fell into four groups of 54, 46, 4 and 2. The other 20 were unassigned.",
+        "verdict": "Untested",
+        "progress": "We still need to verify the original study assignments and exclusions, then test other group counts.",
+        "reviewed_result": null
+      },
+      {
+        "id": "HYP-002",
+        "name": "Are the tumors unrelated?",
+        "task": "A02",
+        "reported": "1 of 666 markers",
+        "context": "was shared across groups outside Kras and Trp53.",
+        "verdict": "Untested",
+        "progress": "We tested a different marker list. We need the original panel and filters to check whether they removed shared mutations.",
+        "reviewed_result": null
+      },
+      {
+        "id": "HYP-003",
+        "name": "Did A and B come from different mice?",
+        "task": "A01",
+        "reported": "100 of 7,442 inherited sites",
+        "context": "differed between A and B, versus 0 of 12,221 sites between two A stocks.",
+        "verdict": "Untested",
+        "progress": "We need the exact sites, verified group labels and comparable DNA. Kerafast and Leiden cannot stand in for A and B.",
+        "reviewed_result": null
+      }
+    ],
+    "related": [
+      {
+        "id": "HYP-004",
+        "name": "Is the fourth group the original Colon 38?",
+        "progress": "Open. We lack a documented link to the original tumor."
+      },
+      {
+        "id": "HYP-005",
+        "name": "Did different carcinogens cause the tumors?",
+        "progress": "Open. Mutation patterns alone cannot identify the exposure."
+      },
+      {
+        "id": "HYP-006",
+        "name": "Do immune responses generalize across groups?",
+        "progress": "Deferred pending reliable group assignments."
+      }
+    ]
+  }
 }
