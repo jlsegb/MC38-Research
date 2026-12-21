@@ -3,3 +3,6 @@ contact_links:
   - name: "Browse research tasks"
     url: "https://mc38.indioviejo.com/contribute"
     about: "Find a question to check and download the materials."
+  - name: "Contribute by email"
+    url: "https://github.com/jlsegb/MC38-Research/blob/main/CONTRIBUTING.md#private-email"
+    about: "Send private feedback or contribute without a GitHub account."
