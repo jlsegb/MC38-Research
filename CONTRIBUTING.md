@@ -1,0 +1,15 @@
+# Updating the public record
+
+The [research site](https://mc38.indioviejo.com/) is the publication source. Use one branch and one reviewed change per snapshot. Live queue counts and AI benchmark scores stay on [the dashboard](https://mc38.indioviejo.com/activity). Never copy private submissions, credentials, service files, personal data or unpublished research into this repository.
+
+1. On the site, reconcile the evidence files, report, citation and limitations, then refresh the public manifest. When evidence changes, issue a versioned replication kit. Preserve old URLs.
+2. In a clean branch, review any new kit and independently verify its digest before updating `replication.sha256`. Review the file allowlist and add checks for new claims or changed denominators. Update the version and release date in `CITATION.cff`. Keep the original publication date in the findings.
+3. Run `python3 scripts/sync.py --refresh`. Before site deployment, add `--source /path/to/site/public` to use reviewed local exports. This regenerates the derived pair table, findings and checksums in a temporary directory and verifies them before copying. A changed archive or new source requires explicit review. Do not resolve a failure by accepting new hashes without review.
+4. Review the diff, including attribution, method limitations and source permissions. Run `python3 scripts/verify.py`, validate the citation against CFF 1.2.0 and follow [the full replay](REPRODUCING.md) for scientific changes.
+5. After site deployment run `python3 scripts/sync.py` without flags. Merge only after the live comparison passes. Check both default branches and retain their commit IDs with the release record. The daily GitHub Actions check compares the published manifest without granting write access. A failed check requires maintainer review.
+
+## Archiving a release
+
+For a repository DOI, first connect GitHub in [Zenodo](https://zenodo.org/account/settings/github/), sync repositories and enable this repository. After checking metadata and third-party rights, publish a GitHub release for the reviewed commit. Verify the imported authors, license, resource type and version in Zenodo before citing it. Only add a DOI after confirming what it identifies.
+
+For a separate research report, review [FINDINGS.md](FINDINGS.md) from the chosen commit and prepare the final manuscript. Upload it as a publication using the appropriate subtype and link the dataset or archive as a related record. Do not use a dataset DOI as the article DOI. Do not imply peer review.

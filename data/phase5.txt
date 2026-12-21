@@ -1,0 +1,35 @@
+# MC38 shared markers and tests of origin
+
+17 December 2026 · Exploratory secondary analysis of public mouse data
+
+We found a recurring DNA profile in the sampled MC38 exomes. It was uncommon in six different tumor models and weak in RNA from two MC38 projects flagged by [Claude Conjecture 290](https://conjectures.claude.com/genome-gazing/290). This combination is compatible with related stocks within a larger, heterogeneous collection. It does not establish how many founding tumors there were. None of our runs is assumed independent of the original conjecture. Its 666 markers, 999-gene selection and germline tests were not replicated here.
+
+## Reading the evidence
+
+- catalog/shared.csv gives 1,873 marker IDs detected in both Bresser exomes and all four Schrörs exomes. Six runs from two studies include repeat sequencing. The prior screen required two unmatched controls to show only the reference sequence. Of the 1,873, 1,849 were originally reported in both 2023 stocks. The discovery data favor agreement. Reusing these sites to measure separation from other stocks also favors the discovery stocks.
+- A hit means an exact 31-base sequence occurred in a compressed Logan assembly of reads or in a genome assembly, in either orientation. An observable site has a reference or alternate match. Both counts as alternate evidence. Missing means neither sequence matched. Missing sites stay outside the denominator. This measures detection, unlike the pairwise overlap in Phase 4. We did not realign raw reads, call genotypes or establish somatic status.
+- results/evidence.csv joins the catalog to 27 additional sources. Panel flags are binary. results/detection.csv gives exact counts per source and panel. Some rows describe the same material or related derivatives. Treat control rates after selection on those same controls as consequences of filtering. Use catalog or common_DNA for unselected comparisons. No markers, laboratory samples or projects are assumed statistically independent.
+- unique keeps 1,780 markers whose reference sequence occurs once and alternate sequence zero times across the whole mm9 assembly, gaps masked. strict_unique also requires two supporting datasets per stock and no dbSNP or repeat annotation in S1, retaining 1,601. The S1 annotation filter alone retains 1,680. The mm9 check cannot exclude matches elsewhere in other genomes.
+- Among six other tumor models, one tail sample and three C57BL/6 assemblies, 90 markers had alternate evidence somewhere and 73 more had incomplete observation. All ten showed reference only at 1,710. Requiring strict_unique as well leaves 1,497 (filtered). Of these, 1,397 have alternate matches in all five further MC38 exomes, including three related parent/derivative runs. This last subset is selected on those five runs. It is a candidate list, not external validation. No control is a confirmed normal from a founding mouse.
+- common_DNA requires observation across all 15 additional DNA sources, leaving 1,782. The 2017 MC38 run had 1,717 alternate detections here. The six other tumor models had 2–36 each. See tumors/README.md and strain/README.md for accession-level evidence and limitations.
+- common_RNA fixes the sites observable in all 12 RNA runs. Four runs are Kerafast and Leiden cultures from PRJEB56522. The others are all three non-targeting control tumors from Duke PRJNA698537 and all five vehicle tumors from Storm PRJNA1378553. See ../lineage.md for selection. Of 588 sites, 494 show alternate evidence in all four culture runs and reference alone in all eight tumor runs. Intersecting with filtered gives 418 of 473 (filtered_RNA). The two projects come from the conjecture itself. Different expression, in vivo host cells, sequencing protocols, allele-specific loss and assembly thresholds could affect detection. Same-site restriction cannot control cell composition. The observations do not assign individual runs to a founder.
+- structure/README.md describes both RNA junctions, short exome matches and why split-read evidence and matched normals are still needed. results/extra_junctions.csv adds three assemblies and eight tumor RNA controls to the four discovery RNA runs. Neither junction matched the three assemblies or eight tumor RNA samples. In the latter, one or both separate flanks were sometimes missing. The 10 spanning windows overlap.
+- history/README.md traces the 2014 Yadav list. The 2014 list predates 2023 selection but 161 of 167 sites also occur in the autosomal panel. 83 matched the six-run catalog. A shared label or similarity cannot establish vial custody.
+- models/README.md and models/scores.csv compare predictive performance on 6,868 sites. Each fold leaves out one chromosome. Holding out loci does not hold out a biological source. The models describe joint detection. Background variation under separate origins, a shared tumor followed by drift, early subclone separation, or flexible mixing can produce indistinguishable distributions. A weaker fit for constant carryover does not exclude mislabeling. The choices are exploratory and no historical odds are inferred.
+
+## Reproduce from the mc38 directory
+
+With Python 3.11+ and requirements.txt installed, run sh verify.sh without Python optimization. This verifies snapshots, reconstructs the tables and checks panel IDs and counts independently with SQLite. The offline test uses frozen hit matrices. URLs and hashes for the large external files are in the relevant subfolders. For a full source replay use Linux with g++ (C++17), zstd, gzip, GNU grep, cmp, Bash, xlrd==2.0.1 and about 20 GB free. Replace /cache with a writable directory. Downloads depend on continued availability and byte-range support.
+
+    python phase4/rebuild.py /cache/p4 --fetch
+    python phase5/reference/rebuild.py /cache/p4/mm9
+    python phase5/tumors/verify.py --cache /cache/tumors --fetch
+    python phase5/strain/rebuild.py /cache/strain
+    bash phase5/strain/independent.sh /cache/strain
+    python phase5/rna/assemblies.py /cache/strain
+    python phase5/rna/scan.py /cache/rna --fetch
+    python phase5/structure/rebuild.py /cache/p4 /cache/rna /cache/tumors
+    python phase5/history/source.py /cache/p4
+    sh verify.sh
+
+For source-specific checks see each subdirectory README. Historical studies and articles remain the work of their authors. All comparisons here are descriptive. No researchers were contacted.

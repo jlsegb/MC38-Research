@@ -1,0 +1,94 @@
+{
+  "title": "MC38 cell line origins and DNA and RNA marker comparisons",
+  "author": "jlsegb",
+  "published": "2026-12-17",
+  "url": "https://mc38.indioviejo.com/",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "scope": "Original published project results, analysis and figures. Third-party material, underlying sequences and software retain their own terms.",
+    "attribution": "When sharing under the license, credit jlsegb, link to the source and license, indicate changes and retain applicable credits.",
+    "citation": "https://mc38.indioviejo.com/citation.txt"
+  },
+  "question": "Do the mouse tumor cell stocks called MC38 share a common origin?",
+  "status": "Unresolved",
+  "interpretation": "Several stocks share a DNA marker profile. RNA profiles differ across some studies. The data do not establish a founder count, a shared donor or a transfer history.",
+  "limits": "These exploratory comparisons use a different set of markers from Claude Conjecture 290. No raw-read alignment was performed. Marker overlap depends on the panel and which sites are observable.",
+  "conjecture": "https://conjectures.claude.com/genome-gazing/290",
+  "findings": [
+    {
+      "id": "archive-dna",
+      "comparison": "Archived MC38 sample ERR1422175 from 2017",
+      "numerator": 1777,
+      "denominator": 1860,
+      "measure": "Alternate DNA matches among observable markers in the sample",
+      "limitation": "The 1,873-marker panel was selected for agreement in six separate discovery runs. A match cannot establish a common donor.",
+      "section": "https://mc38.indioviejo.com/#phase5",
+      "data": "https://mc38.indioviejo.com/detection.csv",
+      "suggested_citation": "jlsegb. MC38 Research Record. Archived DNA (1,777 of 1,860). December 17, 2026. https://mc38.indioviejo.com/#phase5 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "culture-tumor-rna",
+      "comparison": "Four Kerafast and Leiden culture runs versus eight control tumors from Duke and Storm",
+      "numerator": 494,
+      "denominator": 588,
+      "measure": "Sites with alternate sequence in every culture run and reference sequence alone in every tumor run among sites observable in all runs",
+      "stricter_filters": {
+        "numerator": 418,
+        "denominator": 473
+      },
+      "limitation": "Expression, host cells, specimen collection and sequencing effects can influence RNA detection.",
+      "section": "https://mc38.indioviejo.com/#rna",
+      "data": "https://mc38.indioviejo.com/evidence.csv",
+      "suggested_citation": "jlsegb. MC38 Research Record. Tumor RNA (494 of 588). December 17, 2026. https://mc38.indioviejo.com/#rna · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "kerafast-ams-dna",
+      "comparison": "Kerafast and AMS samples on the broad marker panel",
+      "numerator": 2353,
+      "denominator": 4842,
+      "measure": "Shared alternate DNA markers among those detected in either sample at sites measurable in both",
+      "limitation": "This overlap does not measure whole-genome identity and changes with panel selection.",
+      "section": "https://mc38.indioviejo.com/#phase4",
+      "data": "https://mc38.indioviejo.com/pair_checks.csv",
+      "suggested_citation": "jlsegb. MC38 Research Record. Kerafast and AMS (2,353 of 4,842). December 17, 2026. https://mc38.indioviejo.com/#phase4 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "kerafast-leiden-lists",
+      "comparison": "Kerafast and Leiden published lists from Table S1 of Schrörs et al. (2023)",
+      "numerator": 1829,
+      "denominator": 5180,
+      "measure": "Protein-altering variants present on both lists among unique variants on either list",
+      "limitation": "A variant absent from one list may have gone undetected.",
+      "section": "https://mc38.indioviejo.com/#replication",
+      "data": "https://mc38.indioviejo.com/overlap.csv",
+      "source": "https://doi.org/10.3389/fimmu.2023.1102282",
+      "suggested_citation": "jlsegb. MC38 Research Record. Kerafast and Leiden (1,829 of 5,180). December 17, 2026. https://mc38.indioviejo.com/#replication · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "sources": [
+    {
+      "citation": "Schrörs et al. (2023)",
+      "url": "https://doi.org/10.3389/fimmu.2023.1102282"
+    },
+    {
+      "citation": "Bresser et al. (2022)",
+      "url": "https://doi.org/10.1080/2162402X.2022.2049486"
+    },
+    {
+      "citation": "Yadav et al. (2014)",
+      "url": "https://doi.org/10.1038/nature14001"
+    },
+    {
+      "citation": "Brennick et al. (2021)",
+      "url": "https://doi.org/10.1172/JCI142823"
+    }
+  ],
+  "methods": "https://mc38.indioviejo.com/phase5.txt",
+  "provenance": "https://mc38.indioviejo.com/#projects",
+  "replication_kit": "https://mc38.indioviejo.com/MC38-Replication-v4.zip",
+  "repository": "https://github.com/jlsegb/MC38-Research",
+  "citation_file": "https://github.com/jlsegb/MC38-Research/blob/main/CITATION.cff",
+  "manifest": "https://mc38.indioviejo.com/research-manifest.json",
+  "operational_status": "https://mc38.indioviejo.com/activity"
+}

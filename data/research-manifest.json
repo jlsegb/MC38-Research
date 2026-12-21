@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "source": "https://mc38.indioviejo.com/",
+  "sha256": {
+    "MC38-Replication-v4.zip": "dbbaacf29aa9969859965ad4d8df68188a1aefc837a8f123ad06906c1f2d1172",
+    "citation.txt": "d1aef4bb1a4419a55b2678f2d789a04377b8eff6f8ef6f5ee70a0607aeef32c7",
+    "detection.csv": "f6964186b23eeee0d15312579789bb45abe0e51605cd54ba3afade7e03586530",
+    "evidence.csv": "42be4f2e945e3e00046fa08b62f3324841266cc1f293b6bb4bad6544ae553ea9",
+    "filters.csv": "e334f15a79a04ba94db0e47373ccc5c4dbc8f0771a01a7a43c3dfdd551266f67",
+    "ledger.csv": "2b0dcbce493f2de7216db313a67a783d0cfdc255c23e52eaa5e4a9ad32551185",
+    "marker_rates.csv": "7cfb9ce035cd3df7b8343956f3985810a69a072e6937997e8518929cbcf10d4a",
+    "methods.txt": "e17d9802302f147f1fe4b3c1dc52ab190f3e24fc67e62156d04072d262979ad5",
+    "overlap.csv": "905b9d4c9e3013de7176c2f913cde5278dc593e1f7976e229df8668e143edde0",
+    "pair_checks.csv": "fe5f1ae05aa784ce68ffcd785fef4de9edafeab34c926d2f903bd6d1507a402e",
+    "phase5.txt": "8ef8667cfc8c7e5c75417d3ab67cb29403fcfc284c8bfe69111a5e12853f61dc",
+    "research.json": "f9e9a666d265c2be29067eb2b16f4ec1d8d1e3dd2a72626ce72eab122f6474c2",
+    "reuse.json": "339324feecfd9e737658c10999337e281e3539618e6b48769fffe86542240429",
+    "runs.csv": "16627d924071670d78e0db9056e31bfe832a4bdb06675067ac9f3da1ea23071f",
+    "shared.csv": "5ba86b455c78a28a7e5d3f1d7f696554341f3387363ba0269ae32a979d021ec1"
+  }
+}

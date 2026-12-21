@@ -1,0 +1,39 @@
+# Phase 4 | What do the Kerafast and AMS exomes share?
+
+17 December 2026 · Exploratory comparison of published mouse data · No outreach
+
+## Result
+
+On a panel built from two previously published stocks, the 2022 Kerafast sample has higher alternate-marker overlap with both 2023 Kerafast runs (78.47–79.35%) than with either Leiden run (39.36–39.54%). The 2022 AMS sample shows the reverse pattern (72.99–73.09% with Leiden and 46.12–46.39% with Kerafast). Amsterdam and Leiden are different source labels. Similarity cannot establish the history of either vial.
+
+These data distinguish stock profiles but cannot count founding tumors. No run is assumed to be independent of Anthropic’s discovery data. We did not recover its four groups, test its exact list of 666 selected markers, or infer tissue of origin. Our result concerns an independently constructed, deliberately biased panel. A shared change can reflect background variation. A missing sequence can reflect coverage or representation. No ancestry probabilities, confidence intervals or clinical conclusions follow.
+
+## Sources and controls
+
+- [Bresser et al. 2022](https://doi.org/10.1080/2162402X.2022.2049486) and PRJNA753254 supply Kerafast SRR15400744 and AMS SRR15400743. See ams/README.md for primary records. The study lacks its own sequenced matched normal or repeated run per named stock.
+- [Schrörs et al. 2023](https://doi.org/10.3389/fimmu.2023.1102282), S1, supplied the marker list. Its PRJEB56522 runs ERR10322279/80 and ERR10322283/84 represent repeat sequencing for Kerafast and Leiden. They contributed to marker discovery, so agreement is an in-sample check. The order of run IDs does not assign workbook replicate numbers. The separate list calculation in controls/README.md includes indels and uses different filters.
+- Related-line comparison from [PRJNA1514137](https://www.ebi.ac.uk/ena/browser/view/PRJNA1514137) uses the labeled parent SRR40213040, ISO-1 SRR40213039 and PR-1 SRR40213035. We used one example from each arm, not all derivatives. They share the parent comparison. We did not verify every physical transfer.
+- The different-model comparator SRR20724005 is B16F10 melanoma from the same broad C57BL/6 background. See negative/README.md. This external comparator is in addition to the existing nine-project MC38 screen. One comparator cannot calibrate a false-positive rate.
+- C57BL/6 control DNA ERR10322287 and blood DRR231101 filter background signals. They are not matched germline controls for the targets. The extra WT tumor run DRR231102 provides context only. Pair rows involving the background filters themselves have structurally zero alternate hits after filtering and must not be used as independent controls.
+
+## Analysis and limitations
+
+1. Start with 8,137 exonic single-base substitution rows in S1. Keep 7,948 autosomal rows (exclude X, mitochondrial and random contigs). Check reference bases against [UCSC mm9](https://hgdownload.soe.ucsc.edu/goldenPath/mm9/bigZips/). The published position label uses a zero-based offset. Extract a 31-base window centered on each reference and alternate base.
+2. Search both orientations in [Logan unitigs](https://github.com/IndexThePlanet/Logan/blob/main/Unitigs.md), compact sequence representations derived from SRA reads. A flag means that exact string occurred at least once. A flag is not a genotype, read count, somatic mutation or proof of genomic location. Substitutions nearby and assembly filtering may erase evidence. No FASTQ alignment or de novo calling was performed.
+3. Of 7,948 markers, 7,929 have both strings unique among panel entries after reverse-complement normalization. This is not a genome-wide uniqueness test. Require a reference hit without an alternate hit in both background runs. This leaves 7,670 rows. For each pair require reference or alternate evidence in both runs. This leaves 6,868 rows for Kerafast and AMS. Unknowns stay outside the denominator.
+4. In results/pair_checks.csv, overlap = shared alternate hits / rows with an alternate hit in either member, among jointly observable rows. Both reference and alternate hits count as alternate evidence. This metric does not measure the fraction of the genome that is identical. Blank percentages mean empty unions.
+5. Scope all omits background and sequence uniqueness filters. Clean adds them. Fixed also requires observability in every one of the 13 runs. For marker_rates.csv, common holds the clean Kerafast–AMS observable set fixed before measuring each run. K and L refer to rows unique to one published list. KL refers to rows in both. K+L excludes KL. K+L+KL retains all three groups. These descriptive choices were explored after inspecting the data. They were not preregistered.
+
+| Kerafast vs AMS | All three groups | K and L only |
+|---|---:|---:|
+| No background or uniqueness filter | 2,499 / 5,027 (49.71%) | 463 / 2,703 (17.13%) |
+| Background and uniqueness checks | 2,353 / 4,842 (48.60%) | 365 / 2,572 (14.19%) |
+| Also observable across all runs | 2,040 / 4,319 (47.23%) | 137 / 2,152 (6.37%) |
+
+Removing the KL group discards 1,988 shared hits from the clean pair. Selecting differences between K and L makes a low overlap more likely by construction. The values cannot be compared directly to the earlier 35.3% from reported protein-altering variants. The useful next evidence would be a prespecified panel independent of the stocks, matched normals and authenticated histories across several known related and unrelated lines.
+
+## Reproduction
+
+From the mc38 directory, sh verify.sh checks frozen evidence, rebuilds published figures and recomputes results from the 13 hit matrices. For complete sequence regeneration use Python 3.11+, Bash, zstd and g++ with C++17. Run python phase4/rebuild.py /path/to/empty/cache --fetch for approximately 8.30 GB of inputs. Omit --fetch to use an existing cache. The fetcher uses explicit byte ranges and rejects changed hashes. The inputs.tsv source column gives local filenames. A source can change later.
+
+The full check verifies SHA-256, reconstructs the marker table against mm9, recompiles and reruns the scanner on all 13 sources and byte-compares the matrices. A separate Aho–Corasick implementation checks both target runs independently. It uses the same marker definitions and archive inputs. Synthetic tests exercise strand reversal, case, record boundaries and ambiguous bases. Both implementations validate the computation, not the biological premise. The large compressed sources are external and the hit matrices are included.

@@ -1,0 +1,13 @@
+jlsegb. MC38 Research Record. MC38 cell line origins and DNA and RNA marker comparisons.
+Published December 17, 2026. https://mc38.indioviejo.com/
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Attribution is required when sharing the project's original published results,
+figures or analysis under this license. Credit jlsegb, link to
+the source and license, and indicate any changes. Retain applicable notices
+and prior credits. Do not imply endorsement.
+
+This notice covers the project's original analysis and presentation. Third-party
+papers, underlying sequence data, third-party contributions and software keep
+their own terms. See https://mc38.indioviejo.com/#citation for source credits.

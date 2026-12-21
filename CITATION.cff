@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+type: dataset
+message: "Credit jlsegb, link to the source and CC BY 4.0, indicate changes and preserve prior credits. Cite the original studies for their source data."
+authors:
+  - name: jlsegb
+    website: https://github.com/jlsegb
+title: "MC38 cell line origins and DNA and RNA marker comparisons"
+abstract: "Exploratory reanalysis of public mouse tumor cell data. Several MC38 stocks share a DNA marker profile. RNA detection varies across projects. The number of founding tumors remains unresolved."
+date-released: "2026-12-20"
+version: "2026.12.20"
+license: CC-BY-4.0
+repository-code: "https://github.com/jlsegb/MC38-Research"
+url: "https://mc38.indioviejo.com/"
+keywords:
+  - MC38
+  - mouse colon carcinoma
+  - cell line provenance
+  - DNA marker detection
+  - RNA sequencing
+  - reproducibility

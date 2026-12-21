@@ -1,0 +1,8 @@
+class,subset,k_only,shared,l_only,union,percent
+snv,exon,1863,2815,3459,8137,34.6
+snv,nonsyn,1094,1761,2151,5006,35.2
+snv,expressed,1000,1518,2090,4608,32.9
+indel,exon,150,86,120,356,24.2
+indel,nonsyn,47,68,59,174,39.1
+indel,expressed,43,57,52,152,37.5
+pooled,nonsyn,1141,1829,2210,5180,35.3

@@ -1,0 +1,25 @@
+name: Verify research snapshot
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 13 * * *'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Recount the frozen evidence
+        run: python3 scripts/verify.py
+      - name: Compare published manifest
+        if: github.event_name == 'schedule'
+        run: python3 scripts/sync.py --manifest-only
+      - name: Compare public tables and archive
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+        run: python3 scripts/sync.py

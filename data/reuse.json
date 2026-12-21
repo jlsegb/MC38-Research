@@ -1,0 +1,18 @@
+{
+  "aliases": {
+    "PRJEB45588": "E-MTAB-10584",
+    "PRJEB64163": "E-MTAB-10584_2"
+  },
+  "matched_groups": [
+    [
+      "ERR11669378",
+      "ERR6041098"
+    ],
+    [
+      "ERR11669379",
+      "ERR6041099"
+    ]
+  ],
+  "missing_submitted_metadata": 98,
+  "runs": 112
+}
