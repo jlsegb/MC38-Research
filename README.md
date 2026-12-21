@@ -6,6 +6,8 @@
 
 This repository preserves an exploratory public-data analysis by **jlsegb** of MC38 mouse colon carcinoma stocks, including Kerafast, Leiden and Amsterdam (AMS). It examines the question raised by [Claude Conjecture 290](https://conjectures.claude.com/genome-gazing/290). It uses a different marker set and some of the same projects. The evidence does not establish a founder count or authenticate any vial.
 
+[Contribute a replication, correction or dataset](CONTRIBUTING.md) · [Browse open tasks](https://mc38.indioviejo.com/contribute)
+
 ## Reproduce the results
 
 From the repository root with Python 3.11 or newer, run

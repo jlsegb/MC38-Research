@@ -1,4 +1,19 @@
-# Updating the public record
+# Contribute to the MC38 investigation
+
+We welcome evidence that supports, challenges or narrows [Conjecture #290](https://conjectures.claude.com/genome-gazing/290), including negative and inconclusive results. Choose an [open task](https://mc38.indioviejo.com/contribute) or raise an independent question.
+
+- [Report a replication](https://github.com/jlsegb/MC38-Research/issues/new?template=replication.yml) with the snapshot, inputs, method and results.
+- [Suggest a correction or counterexample](https://github.com/jlsegb/MC38-Research/issues/new?template=correction.yml) with the claim and supporting evidence.
+- [Suggest a public dataset](https://github.com/jlsegb/MC38-Research/issues/new?template=dataset.yml) with its accession, provenance and relevance.
+- For code or documentation, open a pull request from a fork. Link the related issue and include test instructions. Keep generated research snapshots separate from proposed changes.
+
+**GitHub issues, pull requests and attachments are public.** Share only material you have permission to publish. Attach small tables or figures directly. For large datasets, link to the original public archive or a versioned deposit. Include source credits and reuse terms.
+
+## Review and credit
+
+New submissions are unverified. The maintainer checks provenance and independently evaluates the evidence before including it in a publication. Do not automatically run submitted code or ingest attachments. Document the decision and any remaining limitations. Link accepted public work to the issue or pull request and credit the contributor for their specific contribution using their preferred public name or handle. Respect requests to omit additional credit where licensing permits. Preserve source licenses and the original [jlsegb attribution](LICENSE.md).
+
+## Updating the public record
 
 The [research site](https://mc38.indioviejo.com/) is the publication source. Use one branch and one reviewed change per snapshot. Live queue counts and AI benchmark scores stay on [the dashboard](https://mc38.indioviejo.com/activity). Never copy private submissions, credentials, service files, personal data or unpublished research into this repository.
 
@@ -8,7 +23,7 @@ The [research site](https://mc38.indioviejo.com/) is the publication source. Use
 4. Review the diff, including attribution, method limitations and source permissions. Run `python3 scripts/verify.py`, validate the citation against CFF 1.2.0 and follow [the full replay](REPRODUCING.md) for scientific changes.
 5. After site deployment run `python3 scripts/sync.py` without flags. Merge only after the live comparison passes. Check both default branches and retain their commit IDs with the release record. The daily GitHub Actions check compares the published manifest without granting write access. A failed check requires maintainer review.
 
-## Archiving a release
+### Archiving a release
 
 For a repository DOI, first connect GitHub in [Zenodo](https://zenodo.org/account/settings/github/), sync repositories and enable this repository. After checking metadata and third-party rights, publish a GitHub release for the reviewed commit. Verify the imported authors, license, resource type and version in Zenodo before citing it. Only add a DOI after confirming what it identifies.
 

@@ -1,0 +1,45 @@
+name: Public dataset suggestion
+description: Suggest a public dataset or control for testing Conjecture #290.
+title: "[Dataset] "
+body:
+  - type: markdown
+    attributes:
+      value: "**This issue and its attachments are public.** Share only material cleared for public release. Reports need independent review before inclusion in the research record."
+  - type: input
+    id: task
+    attributes:
+      label: "Task ID or research question"
+      description: "If there is no task ID, specify the question you are addressing."
+    validations:
+      required: true
+  - type: textarea
+    id: section-0
+    attributes:
+      label: "Public source"
+      description: "Include the accession or DOI and a stable link to the original record."
+    validations:
+      required: true
+  - type: textarea
+    id: section-1
+    attributes:
+      label: "Relevance to Conjecture #290"
+      description: "Which claim could this test? Describe the samples and any controls."
+    validations:
+      required: true
+  - type: textarea
+    id: section-2
+    attributes:
+      label: "Provenance and limitations"
+      description: "Note known overlap with existing data, potential confounders, credits and reuse terms. State what remains unknown."
+    validations:
+      required: true
+  - type: textarea
+    id: materials
+    attributes:
+      label: "Additional public materials"
+      description: "Attach small tables or figures here. For large files, link to a public archive and include the version and checksum if available."
+  - type: input
+    id: credit
+    attributes:
+      label: "Preferred credit"
+      description: "Optionally give a public handle or request no additional attribution. Your GitHub profile remains visible here."

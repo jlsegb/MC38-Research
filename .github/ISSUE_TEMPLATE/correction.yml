@@ -1,0 +1,45 @@
+name: Correction or counterexample
+description: Flag a mistake or challenge an interpretation.
+title: "[Correction] "
+body:
+  - type: markdown
+    attributes:
+      value: "**This issue and its attachments are public.** Share only material cleared for public release. Reports need independent review before inclusion in the research record."
+  - type: input
+    id: task
+    attributes:
+      label: "Task ID or research question"
+      description: "If there is no task ID, specify the question you are addressing."
+    validations:
+      required: true
+  - type: textarea
+    id: section-0
+    attributes:
+      label: "Where is the claim?"
+      description: "Link to the page or file and identify the specific statement and version."
+    validations:
+      required: true
+  - type: textarea
+    id: section-1
+    attributes:
+      label: "What needs to change?"
+      description: "Explain the discrepancy, its effect on the conclusion and any proposed wording."
+    validations:
+      required: true
+  - type: textarea
+    id: section-2
+    attributes:
+      label: "Supporting evidence"
+      description: "Give a citation, public link, relevant calculation or steps for independent verification."
+    validations:
+      required: true
+  - type: textarea
+    id: materials
+    attributes:
+      label: "Additional public materials"
+      description: "Attach small tables or figures here. For large files, link to a public archive and include the version and checksum if available."
+  - type: input
+    id: credit
+    attributes:
+      label: "Preferred credit"
+      description: "Optionally give a public handle or request no additional attribution. Your GitHub profile remains visible here."
