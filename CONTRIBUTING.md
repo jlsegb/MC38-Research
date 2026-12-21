@@ -9,6 +9,10 @@ We welcome evidence that supports, challenges or narrows [Conjecture #290](https
 
 **GitHub issues, pull requests and attachments are public.** Share only material you have permission to publish. Attach small tables or figures directly. For large datasets, link to the original public archive or a versioned deposit. Include source credits and reuse terms.
 
+## Private email
+
+For private feedback or to contribute without a GitHub account, email [mc38@indioviejo.com](mailto:mc38@indioviejo.com). Include the task ID or question, your finding and links to public sources. Tell us whether we may share your findings and how you would like to be credited. Please leave out sensitive data and restricted files.
+
 ## Review and credit
 
 New submissions are unverified. The maintainer checks provenance and independently evaluates the evidence before including it in a publication. Do not automatically run submitted code or ingest attachments. Document the decision and any remaining limitations. Link accepted public work to the issue or pull request and credit the contributor for their specific contribution using their preferred public name or handle. Respect requests to omit additional credit where licensing permits. Preserve source licenses and the original [jlsegb attribution](LICENSE.md).
